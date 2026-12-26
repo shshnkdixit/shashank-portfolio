@@ -822,12 +822,22 @@ export default function Testimonials(props: Partial<Props>) {
                     )
                 )
         place()
+        let roRaf = 0
         const ro =
             typeof ResizeObserver !== "undefined"
-                ? new ResizeObserver(place)
+                ? new ResizeObserver(() => {
+                      if (roRaf) return
+                      roRaf = requestAnimationFrame(() => {
+                          roRaf = 0
+                          place()
+                      })
+                  })
                 : null
         root.querySelectorAll(".tl-list").forEach((l) => ro?.observe(l))
-        return () => ro?.disconnect()
+        return () => {
+            if (roRaf) cancelAnimationFrame(roRaf)
+            ro?.disconnect()
+        }
     }, [cur, n, slabFit])
     const onListOver = (e: React.PointerEvent<HTMLUListElement>) => {
         if (e.pointerType === "touch") return
@@ -868,9 +878,16 @@ export default function Testimonials(props: Partial<Props>) {
         edges()
         win.addEventListener("scroll", edges, { passive: true })
         win.addEventListener("wheel", onWheel, { passive: true })
+        let roRaf = 0
         const ro =
             typeof ResizeObserver !== "undefined"
-                ? new ResizeObserver(edges)
+                ? new ResizeObserver(() => {
+                      if (roRaf) return
+                      roRaf = requestAnimationFrame(() => {
+                          roRaf = 0
+                          edges()
+                      })
+                  })
                 : null
         ro?.observe(win)
         const ul = win.querySelector(".tl-list")
@@ -878,6 +895,7 @@ export default function Testimonials(props: Partial<Props>) {
         return () => {
             win.removeEventListener("scroll", edges)
             win.removeEventListener("wheel", onWheel)
+            if (roRaf) cancelAnimationFrame(roRaf)
             ro?.disconnect()
         }
     }, [isStatic, n])

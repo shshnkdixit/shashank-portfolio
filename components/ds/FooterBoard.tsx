@@ -524,10 +524,17 @@ export default function FooterBoard(props: Partial<Props>) {
         window.addEventListener("pointerout", leave)
         window.addEventListener("focusin", enter)
         window.addEventListener("focusout", leave)
+        // measure() rewrites the canvas size, so it waits for the next frame instead of running
+        // inside the observer callback (keeps ResizeObserver from looping on its own output)
+        let roRaf = 0
         const ro =
             typeof ResizeObserver !== "undefined"
                 ? new ResizeObserver(() => {
-                      if (built) measure()
+                      if (roRaf) return
+                      roRaf = requestAnimationFrame(() => {
+                          roRaf = 0
+                          if (built) measure()
+                      })
                   })
                 : null
         ro?.observe(root)
@@ -547,6 +554,7 @@ export default function FooterBoard(props: Partial<Props>) {
         return () => {
             io?.disconnect()
             ro?.disconnect()
+            if (roRaf) cancelAnimationFrame(roRaf)
             stop()
             window.removeEventListener("pointerover", enter)
             window.removeEventListener("pointerout", leave)

@@ -936,7 +936,16 @@ export default function ShowreelHero(props: Partial<Props>) {
         }
 
         measure()
-        const ro = new ResizeObserver(() => measure())
+        // measure() restyles the headline and film slot, so run it on the next frame instead
+        // of inside the observer callback (which would re-trigger the observer in the same frame)
+        let roRaf = 0
+        const ro = new ResizeObserver(() => {
+            if (roRaf) return
+            roRaf = requestAnimationFrame(() => {
+                roRaf = 0
+                measure()
+            })
+        })
         ro.observe(root)
         let alive = true
         if (document.fonts && document.fonts.ready)
@@ -1207,6 +1216,7 @@ export default function ShowreelHero(props: Partial<Props>) {
             cv.removeEventListener("webglcontextlost", onLost)
             cv.removeEventListener("webglcontextrestored", onRestored)
             cancelAnimationFrame(raf)
+            if (roRaf) cancelAnimationFrame(roRaf)
             io.disconnect()
             ro.disconnect()
             v.pause()

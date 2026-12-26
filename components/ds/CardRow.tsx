@@ -637,7 +637,17 @@ export default function CardRow(props: Partial<Props>) {
         refresh()
         const t1 = setTimeout(refresh, 400),
             t2 = setTimeout(refresh, 1500)
-        const ro = new ResizeObserver(() => refresh())
+        // refresh() resizes the cards, so run it on the next frame rather than inside the
+        // observer callback (which would trigger another resize in the same frame and the
+        // browser reports "ResizeObserver loop completed with undelivered notifications")
+        let roRaf = 0
+        const ro = new ResizeObserver(() => {
+            if (roRaf) return
+            roRaf = requestAnimationFrame(() => {
+                roRaf = 0
+                refresh()
+            })
+        })
         ro.observe(scope)
         addEventListener("pointermove", pm, { passive: true })
         addEventListener("pointerup", pu)
@@ -652,6 +662,7 @@ export default function CardRow(props: Partial<Props>) {
         return () => {
             clearTimeout(t1)
             clearTimeout(t2)
+            if (roRaf) cancelAnimationFrame(roRaf)
             ro.disconnect()
             mo.disconnect()
             if (raf) cancelAnimationFrame(raf)

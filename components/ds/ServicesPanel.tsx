@@ -1368,7 +1368,15 @@ export default function ServicesPanel(props: Partial<Props>) {
             cv.height = Math.max(1, Math.round(h * dpr))
         }
         measure()
-        const ro = new ResizeObserver(measure)
+        // the canvas size is set in measure(), so defer it out of the observer callback
+        let roRaf = 0
+        const ro = new ResizeObserver(() => {
+            if (roRaf) return
+            roRaf = requestAnimationFrame(() => {
+                roRaf = 0
+                measure()
+            })
+        })
         ro.observe(tile)
         let on = false
         const io = new IntersectionObserver(
@@ -1645,6 +1653,7 @@ export default function ServicesPanel(props: Partial<Props>) {
         raf = requestAnimationFrame(frame)
         return () => {
             cancelAnimationFrame(raf)
+            if (roRaf) cancelAnimationFrame(roRaf)
             ro.disconnect()
             io.disconnect()
             removeEventListener("pointermove", pm)
