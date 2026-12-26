@@ -1,5 +1,5 @@
-import ShowreelHero from "@/components/ds/ShowreelHero"
 import Tone from "@/components/ds/Tone"
+import DotSteps from "./DotSteps"
 
 export default function HeroSection() {
   return (
@@ -16,44 +16,32 @@ export default function HeroSection() {
         colour3="#F3A7B4"
         strength={0.2}
         dark
-        follow
       />
-      <div className="hero-sticky">
-        <ShowreelHero
-          heading="Shashank Dixit"
-          dimLines="None"
-          indent="None"
-          align="Left"
-          headingStyle="Custom"
-          textStyle="Body M"
-          font={{
-            fontFamily: '"Inter", sans-serif',
-            fontWeight: 600,
-          }}
-          lead="Building intelligent solutions through code, creativity, and continuous learning."
-          leadGrey="Start to shelf."
-          textColor="#F4F2EE"
-          accent="#FD4701"
-          primaryLabel="About Me"
-          primaryLink="#about"
-          secondaryLabel=""
-          secondaryLink=""
-          video="/media/showreel.mp4"
-          webm="/media/showreel.webm"
-          poster={{
-            src: "/media/hero-poster.jpg",
-            alt: "Shashank Dixit leaning on a black car on a city street at night",
-          }}
-          colour1="#F0893B"
-          colour2="#3B9FDC"
-          colour3="#F3A7B4"
-          speed={1}
-          grow={1.2}
-          dissolve={0.7}
-          dissolveFrom="Bottom"
-          playLabel="Play showreel"
-          closeLabel="Close"
-        />
+      <div className="hero-inner shell">
+        <h1 className="hero-name">Shashank Dixit</h1>
+
+        <figure className="hero-photo">
+          <img
+            src="/media/hero-poster.jpg"
+            alt="Shashank Dixit leaning against a black car on a city street at night"
+            width={1600}
+            height={900}
+            fetchPriority="high"
+          />
+        </figure>
+
+        <div className="hero-foot">
+          <p className="hero-lead">
+            Building intelligent solutions through code, creativity, and continuous learning.{" "}
+            <span>Start to shelf.</span>
+          </p>
+          <a className="pill-btn accent hero-cta" href="#about">
+            <span className="cap">
+              <DotSteps cell={4} dot={3} />
+            </span>
+            About Me
+          </a>
+        </div>
       </div>
     </section>
   )
