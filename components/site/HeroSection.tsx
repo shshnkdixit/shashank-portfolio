@@ -1,3 +1,4 @@
+import Link from "next/link"
 import Tone from "@/components/ds/Tone"
 import DotSteps from "./DotSteps"
 
@@ -35,12 +36,12 @@ export default function HeroSection() {
             Building intelligent solutions through code, creativity, and continuous learning.{" "}
             <span>Start to shelf.</span>
           </p>
-          <a className="pill-btn accent hero-cta" href="#about">
+          <Link className="pill-btn accent hero-cta" href="/about">
             <span className="cap">
               <DotSteps cell={4} dot={3} />
             </span>
             About Me
-          </a>
+          </Link>
         </div>
       </div>
     </section>

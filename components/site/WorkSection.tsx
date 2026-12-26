@@ -29,7 +29,7 @@ export default function WorkSection() {
         <ol className="work-rows">
           {projects.map((p, i) => (
             <li key={p.slug}>
-              <a className="work-row" href="#contact">
+              <a className="work-row" href="/#contact">
                 <span className="work-n">{String(i + 1).padStart(2, "0")}</span>
                 <span className="work-thumb">
                   <ProjectCover kind={p.cover} size="thumb" />

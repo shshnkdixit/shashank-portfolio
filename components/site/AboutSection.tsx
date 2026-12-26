@@ -1,3 +1,4 @@
+import Link from "next/link"
 import Tone from "@/components/ds/Tone"
 import HeadingBlock from "./HeadingBlock"
 import DotSteps from "./DotSteps"
@@ -72,18 +73,18 @@ export default function AboutSection() {
             </dl>
 
             <div className="about-actions">
-              <a className="pill-btn accent" href="#contact">
+              <a className="pill-btn accent" href="/#contact">
                 <span className="cap">
                   <DotSteps cell={4} dot={3} />
                 </span>
                 Let’s Talk
               </a>
-              <a className="pill-btn" href="#work">
+              <Link className="pill-btn" href="/work">
                 <span className="cap">
                   <DotSteps cell={4} dot={3} />
                 </span>
                 See the Work
-              </a>
+              </Link>
             </div>
           </div>
         </div>

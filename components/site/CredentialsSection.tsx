@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
+import Link from "next/link"
 import Tone from "@/components/ds/Tone"
 import HeadingBlock from "./HeadingBlock"
 import CertBadge from "./CertBadge"
@@ -99,12 +100,12 @@ export default function CredentialsSection() {
             second="Learning. Certified. Growing."
             size="md"
           />
-          <a className="pill-btn accent cred-cta" href="#certificates">
+          <Link className="pill-btn accent cred-cta" href="/certifications">
             <span className="cap">
               <DotSteps cell={4} dot={3} />
             </span>
             Explore Certifications
-          </a>
+          </Link>
         </div>
 
         <div

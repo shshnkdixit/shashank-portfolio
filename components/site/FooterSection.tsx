@@ -1,13 +1,14 @@
+import Link from "next/link"
 import FooterBoard from "@/components/ds/FooterBoard"
 import Tone from "@/components/ds/Tone"
 import { contact } from "./data"
 
 const pages = [
-  { n: "01", label: "Home", href: "#home" },
-  { n: "02", label: "About", href: "#about" },
-  { n: "03", label: "Work", href: "#work" },
-  { n: "04", label: "Certifications", href: "#certifications" },
-  { n: "05", label: "Contact", href: "#contact" },
+  { n: "01", label: "Home", href: "/#home", route: false },
+  { n: "02", label: "About", href: "/about", route: true },
+  { n: "03", label: "Work", href: "/work", route: true },
+  { n: "04", label: "Certifications", href: "/certifications", route: true },
+  { n: "05", label: "Contact", href: "/#contact", route: false },
 ]
 
 const mailIcon = (
@@ -86,10 +87,17 @@ export default function FooterSection() {
               <ul className="footer-links">
                 {pages.map((p) => (
                   <li key={p.n}>
-                    <a href={p.href}>
-                      <span>{p.n}</span>
-                      {p.label}
-                    </a>
+                    {p.route ? (
+                      <Link href={p.href}>
+                        <span>{p.n}</span>
+                        {p.label}
+                      </Link>
+                    ) : (
+                      <a href={p.href}>
+                        <span>{p.n}</span>
+                        {p.label}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -119,7 +127,7 @@ export default function FooterSection() {
         </div>
 
         <p className="footer-legal">
-          © 2026 Shashank Dixit · Designed and built with care · <a href="#home">Back to top ↑</a>
+          © 2026 Shashank Dixit · Designed and built with care · <a href="/#home">Back to top ↑</a>
         </p>
       </div>
     </footer>
