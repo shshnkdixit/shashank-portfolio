@@ -73,12 +73,12 @@ export default function AboutSection() {
             </dl>
 
             <div className="about-actions">
-              <a className="pill-btn accent" href="/#contact">
+              <Link className="pill-btn accent" href="/contact">
                 <span className="cap">
                   <DotSteps cell={4} dot={3} />
                 </span>
                 Let’s Talk
-              </a>
+              </Link>
               <Link className="pill-btn" href="/work">
                 <span className="cap">
                   <DotSteps cell={4} dot={3} />

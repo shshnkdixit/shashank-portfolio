@@ -4,11 +4,11 @@ import Tone from "@/components/ds/Tone"
 import { contact } from "./data"
 
 const pages = [
-  { n: "01", label: "Home", href: "/#home", route: false },
+  { n: "01", label: "Home", href: "/", route: true },
   { n: "02", label: "About", href: "/about", route: true },
   { n: "03", label: "Work", href: "/work", route: true },
   { n: "04", label: "Certifications", href: "/certifications", route: true },
-  { n: "05", label: "Contact", href: "/#contact", route: false },
+  { n: "05", label: "Contact", href: "/contact", route: true },
 ]
 
 const mailIcon = (
