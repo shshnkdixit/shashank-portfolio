@@ -1,5 +1,7 @@
 export type ProjectCoverKind = "fonetrace" | "localbiz" | "locally" | "ghostwire"
 
+export type ProjectHighlight = { title: string; text: string }
+
 export type Project = {
   slug: string
   name: string
@@ -10,6 +12,12 @@ export type Project = {
   dot: string
   summary: string
   chips: string[]
+  status: string
+  overview: string
+  idea: string
+  role: string
+  stack: string[]
+  highlights: ProjectHighlight[]
 }
 
 export const projects: Project[] = [
@@ -24,6 +32,18 @@ export const projects: Project[] = [
     summary:
       "A scam-message verification platform that checks links, numbers and screenshots in seconds and explains the risk in plain language.",
     chips: ["Next.js", "AI Verification", "Product Design"],
+    status: "Live product",
+    overview:
+      "FoneTrace is a scam-message verification tool. Paste a suspicious link, phone number or screenshot and it answers one question in under a second: is this safe to trust? Each check returns a 0–100 risk score with the exact signals behind it.",
+    idea: "Scam texts are written to rush you — a fake KYC warning, a parcel that never arrives, a “bank” asking for an OTP. FoneTrace slows that moment down and gives people a clear, calm answer they can act on.",
+    role: "Concept, product design, front-end, AI verification flow",
+    stack: ["Next.js", "TypeScript", "AI classification", "Tailwind CSS"],
+    highlights: [
+      { title: "Checks in one tap", text: "Links, numbers and screenshots are parsed and scored without installing anything." },
+      { title: "Score with reasons", text: "A 0–100 risk score plus the exact signals — look-alike domains, spam patterns, reports." },
+      { title: "Plain-language verdicts", text: "Every result comes with one sentence anyone can read and act on." },
+      { title: "Share-safe reports", text: "Send a clean summary to family or a bank without exposing the original sender." },
+    ],
   },
   {
     slug: "localbiz-ai",
@@ -36,6 +56,18 @@ export const projects: Project[] = [
     summary:
       "An AI growth assistant that gives local shops a storefront, content and customer replies from one simple dashboard.",
     chips: ["AI SaaS", "Dashboard", "Automation"],
+    status: "Shipped for pilot shops",
+    overview:
+      "LocalBiz AI gives a small shop the three things it cannot hire for: a storefront that looks professional, a feed that stays updated, and replies to customer messages that don’t wait until evening. Everything is drafted from one simple dashboard.",
+    idea: "A kirana store, salon or tiffin service knows its trade. What it doesn’t have is time to write posts or answer every “price kya hai?” message. LocalBiz AI drafts that work in the owner’s own voice and leaves the final tap to them.",
+    role: "Product design, full-stack build, prompt design",
+    stack: ["Next.js", "AI SDK", "Postgres", "WhatsApp Business API"],
+    highlights: [
+      { title: "One-page storefront", text: "Products, hours and contact details live on a shareable page that loads in a flash." },
+      { title: "Replies, drafted", text: "Common questions get a ready reply in the owner’s tone — one tap to send." },
+      { title: "Weekly content", text: "A simple calendar turns offers and new stock into posts, without a content team." },
+      { title: "Gentle insights", text: "Orders, replies and repeat customers, shown as plain numbers rather than dashboards." },
+    ],
   },
   {
     slug: "locally-ai",
@@ -48,6 +80,18 @@ export const projects: Project[] = [
     summary:
       "An offline-first AI assistant for notes, chat and quick questions — private by default, with no cloud required.",
     chips: ["On-device AI", "LLM", "App Design"],
+    status: "In progress",
+    overview:
+      "Locally AI is an assistant that lives on the device. Chat with it, summarise notes, draft messages or ask quick questions on a flight, in a basement or anywhere the network drops — nothing is uploaded, ever.",
+    idea: "Most AI tools send every word you type to a server. Locally AI asks what a genuinely private assistant would look like: a small model tuned for phones, a focused interface, and a promise that your notes never leave your pocket.",
+    role: "App design, model integration, performance tuning",
+    stack: ["Flutter", "On-device LLM", "Rust core", "SQLite"],
+    highlights: [
+      { title: "Works offline", text: "Chat, summarise and search notes with no connection at all." },
+      { title: "Private by default", text: "No account, no cloud, no training on your data — the model runs where you are." },
+      { title: "Built for phones", text: "Compact models and careful memory use keep replies fast on modest hardware." },
+      { title: "Quiet interface", text: "One thread, clear actions and nothing competing for attention." },
+    ],
   },
   {
     slug: "ghostwire-ai",
@@ -60,6 +104,18 @@ export const projects: Project[] = [
     summary:
       "An AI security workspace that maps exposure, explains findings and turns alerts into a clear, prioritized fix list.",
     chips: ["Security", "Threat Detection", "AI"],
+    status: "Beta",
+    overview:
+      "GHOSTWIRE AI is a security workspace that reads a codebase or network the way an attacker would. It maps the paths an intruder could take, ranks what to fix first and explains every finding in a sentence a developer can act on.",
+    idea: "Security tools drown teams in alerts. GHOSTWIRE flips the order: instead of listing two hundred warnings, it shows the three routes that actually reach sensitive data — and the smallest change that closes each one.",
+    role: "Product design, front-end, AI analysis pipeline",
+    stack: ["Next.js", "Python workers", "LLM analysis", "Postgres"],
+    highlights: [
+      { title: "Attack-path mapping", text: "Exposed routes, secrets and permissions are linked into the routes an attacker would try." },
+      { title: "Fix list, ranked", text: "Every finding gets a priority and the smallest change that resolves it." },
+      { title: "Explained plainly", text: "Each risk ships with a one-paragraph explanation and a suggested patch direction." },
+      { title: "Continuous view", text: "Scans repeat on every deploy, so the map stays current as the code moves." },
+    ],
   },
 ]
 

@@ -2,7 +2,7 @@ import type { ProjectCoverKind } from "./data"
 
 type Props = {
   kind: ProjectCoverKind
-  size?: "card" | "thumb"
+  size?: "card" | "thumb" | "hero"
 }
 
 // Each project cover is a small dark navy product shot drawn in DOM so the

@@ -1,3 +1,4 @@
+import Link from "next/link"
 import Tone from "@/components/ds/Tone"
 import HeadingBlock from "./HeadingBlock"
 import DotSteps from "./DotSteps"
@@ -29,7 +30,7 @@ export default function WorkSection() {
         <ol className="work-rows">
           {projects.map((p, i) => (
             <li key={p.slug}>
-              <a className="work-row" href="/contact">
+              <Link className="work-row" href={`/work/${p.slug}`}>
                 <span className="work-n">{String(i + 1).padStart(2, "0")}</span>
                 <span className="work-thumb">
                   <ProjectCover kind={p.cover} size="thumb" />
@@ -50,7 +51,7 @@ export default function WorkSection() {
                 <span className="work-arrow" aria-hidden="true">
                   <DotSteps cell={5} dot={3.6} />
                 </span>
-              </a>
+              </Link>
             </li>
           ))}
         </ol>
